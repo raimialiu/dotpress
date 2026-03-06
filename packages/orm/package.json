@@ -1,0 +1,66 @@
+{
+  "name": "@dotpress/orm",
+  "version": "0.1.0",
+  "description": "ORM plugin for Dotpress — DbContext, DbSet, fluent entity configuration (EF Core pattern)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@dotpress/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "typeorm": "^0.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typeorm": "^0.3.20",
+    "typescript": "^5.7.0",
+    "tsup": "^8.3.0",
+    "vitest": "^2.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2529labs/dotpress.git",
+    "directory": "packages/orm"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dotpress",
+    "typescript",
+    "nodejs",
+    "backend",
+    "framework",
+    "orm",
+    "database",
+    "typeorm",
+    "entity-framework",
+    "dbcontext"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://github.com/2529labs/dotpress/tree/main/packages/orm",
+  "bugs": {
+    "url": "https://github.com/2529labs/dotpress/issues"
+  },
+  "author": "2529labs"
+}

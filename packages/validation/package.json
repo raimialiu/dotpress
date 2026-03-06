@@ -1,0 +1,59 @@
+{
+  "name": "@dotpress/validation",
+  "version": "0.1.0",
+  "description": "Standalone fluent validation library for Dotpress — FluentValidation-style validators with pluggable rules",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "tsup": "^8.3.0",
+    "vitest": "^2.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2529labs/dotpress.git",
+    "directory": "packages/validation"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dotpress",
+    "typescript",
+    "nodejs",
+    "backend",
+    "framework",
+    "validation",
+    "fluent-validation",
+    "validators",
+    "form-validation"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://github.com/2529labs/dotpress/tree/main/packages/validation",
+  "bugs": {
+    "url": "https://github.com/2529labs/dotpress/issues"
+  },
+  "author": "2529labs"
+}

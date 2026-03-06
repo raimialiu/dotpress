@@ -1,0 +1,65 @@
+{
+  "name": "@dotpress/websockets",
+  "version": "0.1.0",
+  "description": "WebSocket support plugin for Dotpress",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@dotpress/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "ws": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.0",
+    "ws": "^8.18.0",
+    "typescript": "^5.7.0",
+    "tsup": "^8.3.0",
+    "vitest": "^2.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2529labs/dotpress.git",
+    "directory": "packages/websockets"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dotpress",
+    "typescript",
+    "nodejs",
+    "backend",
+    "framework",
+    "websocket",
+    "ws",
+    "realtime",
+    "socket"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://github.com/2529labs/dotpress/tree/main/packages/websockets",
+  "bugs": {
+    "url": "https://github.com/2529labs/dotpress/issues"
+  },
+  "author": "2529labs"
+}

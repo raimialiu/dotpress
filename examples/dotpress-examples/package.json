@@ -1,0 +1,31 @@
+{
+  "name": "@dotpress/examples",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start:minimal": "tsx src/01-minimal-app.ts",
+    "start:controllers": "tsx src/02-controllers.ts",
+    "start:di": "tsx src/03-dependency-injection.ts",
+    "start:plugins": "tsx src/04-custom-plugin.ts",
+    "start:cqrs": "tsx src/05-cqrs-mediatr.ts",
+    "start:validation": "tsx src/06-validation-pipeline.ts",
+    "start:auth": "tsx src/07-auth.ts",
+    "start:error-handling": "tsx src/08-error-handling.ts",
+    "start:full-api": "tsx src/09-full-api.ts"
+  },
+  "dependencies": {
+    "@dotpress/core": "workspace:*",
+    "@dotpress/adapter-express": "workspace:*",
+    "@dotpress/mediatr": "workspace:*",
+    "@dotpress/validation": "workspace:*",
+    "@dotpress/auth": "workspace:*",
+    "@dotpress/swagger": "workspace:*",
+    "@dotpress/jobs": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.7.0",
+    "reflect-metadata": "^0.2.0"
+  }
+}

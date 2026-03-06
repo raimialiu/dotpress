@@ -1,0 +1,58 @@
+{
+  "name": "@dotpress/cli",
+  "version": "0.1.0",
+  "description": "CLI scaffolding tool for Dotpress",
+  "type": "module",
+  "bin": {
+    "dotpress": "./dist/bin.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@dotpress/core": "workspace:*"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2529labs/dotpress.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dotpress",
+    "typescript",
+    "nodejs",
+    "backend",
+    "framework",
+    "cli",
+    "scaffolding",
+    "code-generation",
+    "devtools"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://github.com/2529labs/dotpress/tree/main/packages/cli",
+  "bugs": {
+    "url": "https://github.com/2529labs/dotpress/issues"
+  },
+  "author": "2529labs"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "@dotpress/adapter-fastify",
+  "version": "0.1.0",
+  "description": "Fastify HTTP adapter for Dotpress",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@dotpress/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "fastify": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "fastify": "^5.2.0",
+    "typescript": "^5.7.0",
+    "tsup": "^8.3.0",
+    "vitest": "^2.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2529labs/dotpress.git",
+    "directory": "packages/adapter-fastify"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dotpress",
+    "typescript",
+    "nodejs",
+    "backend",
+    "framework",
+    "fastify",
+    "http",
+    "adapter",
+    "rest-api"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://github.com/2529labs/dotpress/tree/main/packages/adapter-fastify",
+  "bugs": {
+    "url": "https://github.com/2529labs/dotpress/issues"
+  },
+  "author": "2529labs"
+}

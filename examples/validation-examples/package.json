@@ -1,0 +1,26 @@
+{
+  "name": "@dotpress/validation-examples",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "start:basic": "tsx src/01-basic-validation.ts",
+    "start:builtin": "tsx src/02-builtin-rules.ts",
+    "start:conditional": "tsx src/03-conditional-validation.ts",
+    "start:custom": "tsx src/04-custom-validators.ts",
+    "start:nested": "tsx src/05-nested-and-collections.ts",
+    "start:async": "tsx src/06-async-validation.ts",
+    "start:error-handling": "tsx src/07-error-handling.ts",
+    "start:mediatr": "tsx src/08-mediatr-pipeline.ts"
+  },
+  "dependencies": {
+    "@dotpress/validation": "workspace:*",
+    "@dotpress/mediatr": "workspace:*",
+    "@dotpress/core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.7.0"
+  }
+}
