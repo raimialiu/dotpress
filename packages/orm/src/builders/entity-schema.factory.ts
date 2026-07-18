@@ -6,6 +6,7 @@ import {
 } from 'typeorm';
 import type { EntityConfiguration } from './entity-type.builder.js';
 import type { PropertyConfiguration } from './property.builder.js';
+import type { RelationshipConfiguration } from './relationship.builder.js';
 
 export class EntitySchemaFactory {
   static createSchema<T>(config: EntityConfiguration): EntitySchema<T> {
@@ -92,7 +93,7 @@ export class EntitySchemaFactory {
   }
 
   private static buildRelationOptions(
-    rel: { type: string; propertyName: string; relatedEntity: new (...args: any[]) => any; inverseSide?: string; onDelete?: string; onUpdate?: string; cascade?: boolean | string[]; eager?: boolean; joinColumn?: string },
+    rel: RelationshipConfiguration,
     propertyToColumnMap: Map<string, string>,
     propertyConfigMap: Map<string, PropertyConfiguration>,
   ): EntitySchemaRelationOptions {

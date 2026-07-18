@@ -14,27 +14,26 @@ npm install --save-dev @dotpress/testing
 import { TestServer } from '@dotpress/testing';
 
 describe('UserController', () => {
-  let server: TestServer;
-
-  beforeAll(async () => {
-    server = await TestServer.create((builder) => {
-      builder.services.addSingleton(UserServiceToken, MockUserService);
+  const server = new TestServer()
+    .route('GET', '/users', async (context) => {
+      context.response.json({ data: [] });
+    })
+    .route('POST', '/users', async (context) => {
+      context.response.status(201).json(context.request.body);
     });
-  });
-
-  afterAll(() => server.close());
 
   it('GET /users returns 200', async () => {
     const res = await server.get('/users');
-    expect(res.status).toBe(200);
+    expect(res.statusCode).toBe(200);
     expect(res.body).toEqual({ data: [] });
   });
 
   it('POST /users creates a user', async () => {
     const res = await server.post('/users', {
-      body: { name: 'Alice', email: 'alice@example.com' },
+      name: 'Alice',
+      email: 'alice@example.com',
     });
-    expect(res.status).toBe(201);
+    expect(res.statusCode).toBe(201);
   });
 });
 ```

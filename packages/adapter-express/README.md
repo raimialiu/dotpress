@@ -11,28 +11,33 @@ npm install @dotpress/core @dotpress/adapter-express express
 ## Usage
 
 ```typescript
-import { WebAppBuilder } from '@dotpress/core';
-import { ExpressAdapter } from '@dotpress/adapter-express';
+import { DotpressApplication } from '@dotpress/core';
+import { expressAdapter } from '@dotpress/adapter-express';
 
-const builder = new WebAppBuilder({
-  adapter: new ExpressAdapter(),
+const adapter = expressAdapter();
+const builder = DotpressApplication.createBuilder();
+builder.useHttpAdapter(adapter);
+
+const app = await builder.build();
+app.mapGet('/hello', async (context) => {
+  context.response.json({ message: 'Hello!' });
 });
-
-const app = builder.build();
-app.mapGet('/hello', () => ({ message: 'Hello!' }));
-app.run(3000);
+await app.run(3000);
 ```
 
 ### Access the Underlying Express App
 
 ```typescript
-const adapter = new ExpressAdapter();
-const expressApp = adapter.getUnderlyingApp();
+const expressApp = adapter.getUnderlyingServer();
 
-// Use Express middleware directly
-expressApp.use(cors());
-expressApp.use(helmet());
+// The underlying Node HTTP server is available after app.run().
+expressApp?.on('connection', (socket) => {
+  // Configure low-level server behavior if needed.
+});
 ```
+
+Use Dotpress middleware through the framework's HTTP adapter. The adapter exposes
+the underlying Node HTTP server, not the private Express application instance.
 
 ## Peer Dependencies
 

@@ -21,10 +21,12 @@ builder.use(swagger({
 ```
 
 After starting the server, visit:
-- **Swagger UI:** `http://localhost:3000/swagger`
-- **OpenAPI JSON:** `http://localhost:3000/swagger/json`
+- **Swagger UI:** `http://localhost:3000/docs`
+- **OpenAPI JSON:** `http://localhost:3000/docs/openapi.json`
 
-The plugin automatically discovers all registered controllers and inline routes to generate the OpenAPI specification.
+The paths can be customized with the `path` and `specPath` options. The current
+plugin serves the OpenAPI document and Swagger UI; it does not yet infer
+operations from registered controllers automatically.
 
 ## License
 

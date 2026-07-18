@@ -13,12 +13,11 @@ npm install @dotpress/adapter-express express
 ## Usage
 
 ```typescript
-import { WebAppBuilder } from '@dotpress/core';
-import { ExpressAdapter } from '@dotpress/adapter-express';
+import { DotpressApplication } from '@dotpress/core';
+import { expressAdapter } from '@dotpress/adapter-express';
 
-const builder = new WebAppBuilder({
-  adapter: new ExpressAdapter(),
-});
+const builder = DotpressApplication.createBuilder();
+builder.useHttpAdapter(expressAdapter());
 
 // Register services
 builder.services.addSingleton(MyServiceToken, MyService);
@@ -26,13 +25,15 @@ builder.services.addSingleton(MyServiceToken, MyService);
 // Register plugins
 builder.use(myPlugin());
 
-const app = builder.build();
+const app = await builder.build();
 
 // Inline routes
-app.mapGet('/health', () => ({ status: 'ok' }));
+app.mapGet('/health', async (context) => {
+  context.response.json({ status: 'ok' });
+});
 
 // Run
-app.run(3000);
+await app.run(3000);
 ```
 
 ### Controllers
@@ -48,10 +49,17 @@ class UserController {
   }
 
   @Post('/')
-  create(@FromBody() body: CreateUserDto) {
+  create(
+    @FromBody() body: CreateUserDto,
+    @FromServices(UserServiceToken) svc: UserService,
+  ) {
     return svc.create(body);
   }
 }
+
+// Import decorated controllers before mapping them.
+const app = await builder.build();
+app.mapControllers();
 ```
 
 ### Dependency Injection
@@ -66,15 +74,16 @@ builder.services.addTransient(LoggerToken, Logger);
 ### Plugins
 
 ```typescript
-import type { DotpressPlugin } from '@dotpress/core';
+import type { IDotpressPlugin } from '@dotpress/core';
 
-function myPlugin(): DotpressPlugin {
+function myPlugin(): IDotpressPlugin {
   return {
     name: 'my-plugin',
-    onRegister(builder) { /* configure services */ },
-    onBuild(app) { /* configure routes */ },
-    onStart(app) { /* start background tasks */ },
-    onStop(app) { /* cleanup */ },
+    version: '1.0.0',
+    onRegister(context) { /* configure context.services */ },
+    onBuild(context) { /* configure context.adapter */ },
+    onStart(context) { /* start background tasks */ },
+    onStop() { /* cleanup */ },
   };
 }
 ```

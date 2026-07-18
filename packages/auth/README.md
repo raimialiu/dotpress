@@ -13,9 +13,10 @@ npm install @dotpress/auth @dotpress/core
 ```typescript
 import { auth } from '@dotpress/auth';
 
+// Reads a Bearer token from the Authorization header by default.
 builder.use(auth({
-  secret: process.env.JWT_SECRET,
-  expiresIn: '1h',
+  // Optional: headerName: 'x-access-token',
+  // Optional: scheme: 'bearer',
 }));
 ```
 
@@ -26,7 +27,7 @@ import { Controller, Get } from '@dotpress/core';
 import { Authorize, AllowAnonymous } from '@dotpress/auth';
 
 @Controller('/admin')
-@Authorize({ roles: ['admin'] })
+@Authorize('admin')
 class AdminController {
   @Get('/dashboard')
   dashboard() {
@@ -41,18 +42,26 @@ class AdminController {
 }
 ```
 
+The decorators attach authorization metadata. Use `authorizeFilter` in your
+application's authorization integration to enforce that metadata.
+
 ### Claims Principal
 
 ```typescript
-@Get('/profile')
-getProfile(@FromServices(ClaimsPrincipalToken) user: ClaimsPrincipal) {
-  return {
-    id: user.findFirst('sub'),
-    email: user.findFirst('email'),
-    roles: user.findAll('role'),
-  };
-}
+import { getUser } from '@dotpress/auth';
+
+app.mapGet('/profile', async (context) => {
+  const user = getUser(context);
+  context.response.json({
+    id: user?.findFirst('sub'),
+    email: user?.findFirst('email'),
+    roles: user?.findAll('role') ?? [],
+  });
+});
 ```
+
+The current package parses JWT payloads; token signature verification must be
+performed by your application or an upstream authentication layer.
 
 ## Peer Dependencies
 

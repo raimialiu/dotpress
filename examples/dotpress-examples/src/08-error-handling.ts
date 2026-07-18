@@ -19,7 +19,6 @@ import {
   FromRoute,
   ErrorOr,
   AppError,
-  ErrorType,
 } from '@dotpress/core';
 import { expressAdapter } from '@dotpress/adapter-express';
 
@@ -89,7 +88,7 @@ class ProductService {
     }
     if (product.stock < qty) {
       return ErrorOr.failure(
-        AppError.create(ErrorType.Failure, 'Product.InsufficientStock', `Only ${product.stock} in stock`),
+        AppError.failure('Product.InsufficientStock', `Only ${product.stock} in stock`),
       );
     }
     product.stock -= qty;

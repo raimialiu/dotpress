@@ -1,11 +1,11 @@
 # @dotpress/orm
 
-Entity Framework Core-style ORM plugin for Dotpress, built on TypeORM. Provides DbContext, DbSet, fluent entity configuration, and migration support.
+Entity Framework Core-style ORM plugin for Dotpress, built on TypeORM. Provides DbContext, DbSet, fluent entity configuration, and database access helpers.
 
 ## Installation
 
 ```bash
-npm install @dotpress/orm @dotpress/core typeorm
+npm install @dotpress/orm @dotpress/core typeorm pg
 ```
 
 ## Usage
@@ -18,8 +18,8 @@ builder.use(orm({
   host: 'localhost',
   port: 5432,
   database: 'myapp',
-  entities: ['src/entities/*.ts'],
-  migrations: ['src/migrations/*.ts'],
+  entities: [User],
+  dbContext: AppDbContext,
 }));
 ```
 
@@ -44,16 +44,27 @@ class User {
 ### DbContext
 
 ```typescript
-import { DbContext, DbSet } from '@dotpress/orm';
+import type { DataSource } from 'typeorm';
+import { DbContext, DbSet, ModelBuilder } from '@dotpress/orm';
 
 class AppDbContext extends DbContext {
-  users = new DbSet(User);
-  orders = new DbSet(Order);
+  readonly users: DbSet<User>;
+
+  constructor(dataSource: DataSource) {
+    super(dataSource);
+    this.users = this.set(User);
+  }
+
+  protected onModelCreating(_modelBuilder: ModelBuilder): void {}
 }
 
 // In a handler:
-const user = await dbContext.users.findOne({ where: { id } });
-await dbContext.users.save({ name: 'Alice', email: 'alice@example.com' });
+const user = await dbContext.users.findOne({ id });
+dbContext.users.add(Object.assign(new User(), {
+  name: 'Alice',
+  email: 'alice@example.com',
+}));
+await dbContext.saveChanges();
 ```
 
 ## Peer Dependencies

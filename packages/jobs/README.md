@@ -11,25 +11,30 @@ npm install @dotpress/jobs @dotpress/core
 ## Usage
 
 ```typescript
-import { jobs } from '@dotpress/jobs';
+import { jobs, JobRunner } from '@dotpress/jobs';
 
-builder.use(jobs());
+builder.use(jobs({
+  jobs: [{
+    name: 'send-report',
+    handler: async (payload: { reportId: string }) => {
+      await reportService.generateAndSend(payload.reportId);
+    },
+    retryPolicy: { maxAttempts: 3, backoffMs: 1_000 },
+  }],
+}));
 
-// Define a job
-class SendReportJob {
-  async execute() {
-    await reportService.generateAndSend();
-  }
-}
+const app = await builder.build();
+const runner = app.services.getRequiredService<JobRunner>('JobRunner');
 
-// Schedule it
-app.scheduleJob(SendReportJob, {
-  cron: '0 9 * * MON',  // Every Monday at 9am
-  name: 'weekly-report',
-});
+// Queue immediately.
+await runner.enqueue('send-report', { reportId: 'weekly' });
 
-// Or run once after a delay
-app.enqueueJob(SendReportJob, { delay: '5m' });
+// Or queue for a specific time.
+await runner.schedule(
+  'send-report',
+  { reportId: 'monthly' },
+  new Date(Date.now() + 5 * 60_000),
+);
 ```
 
 ## License

@@ -34,18 +34,19 @@ npm install @dotpress/mediatr @dotpress/validation @dotpress/auth
 ```
 
 ```typescript
-import { WebAppBuilder } from '@dotpress/core';
-import { ExpressAdapter } from '@dotpress/adapter-express';
+import { DotpressApplication } from '@dotpress/core';
+import { expressAdapter } from '@dotpress/adapter-express';
 
-const builder = new WebAppBuilder({
-  adapter: new ExpressAdapter(),
+const builder = DotpressApplication.createBuilder();
+builder.useHttpAdapter(expressAdapter());
+
+const app = await builder.build();
+
+app.mapGet('/hello', async (context) => {
+  context.response.json({ message: 'Hello, Dotpress!' });
 });
 
-const app = builder.build();
-
-app.mapGet('/hello', () => ({ message: 'Hello, Dotpress!' }));
-
-app.run(3000);
+await app.run(3000);
 ```
 
 ## Features
@@ -103,8 +104,8 @@ Composable, opt-in architecture:
 
 ```typescript
 builder.use(swagger({ title: 'My API', version: '1.0.0' }));
-builder.use(auth({ secret: process.env.JWT_SECRET }));
-builder.use(orm({ type: 'postgres', database: 'mydb' }));
+builder.use(auth());
+builder.use(orm({ type: 'postgres', database: 'mydb', entities: [User] }));
 ```
 
 ## Requirements

@@ -11,7 +11,13 @@ npm install @dotpress/event-sourcing @dotpress/core
 ## Usage
 
 ```typescript
-import { eventSourcing, AggregateRoot } from '@dotpress/event-sourcing';
+import {
+  eventSourcing,
+  AggregateRoot,
+  AggregateRepository,
+  InMemoryEventStore,
+  type StoredEvent,
+} from '@dotpress/event-sourcing';
 
 builder.use(eventSourcing());
 
@@ -19,20 +25,28 @@ builder.use(eventSourcing());
 class BankAccount extends AggregateRoot {
   private balance = 0;
 
-  deposit(amount: number) {
-    this.apply(new MoneyDeposited(this.id, amount));
+  constructor(id?: string) {
+    super();
+    if (id) this.id = id;
   }
 
-  onMoneyDeposited(event: MoneyDeposited) {
-    this.balance += event.amount;
+  deposit(amount: number) {
+    this.apply('MoneyDeposited', { amount });
+  }
+
+  private onMoneyDeposited(data: { amount: number }) {
+    this.balance += data.amount;
   }
 }
 
 // Define a projection
 class AccountBalanceProjection {
-  async handle(event: MoneyDeposited) {
-    await db.query('UPDATE balances SET amount = amount + $1 WHERE id = $2',
-      [event.amount, event.aggregateId]);
+  readonly name = 'account-balances';
+
+  async handle(event: StoredEvent) {
+    if (event.eventType === 'MoneyDeposited') {
+      await updateBalance(event.aggregateId, event.data.amount);
+    }
   }
 }
 ```
@@ -42,9 +56,12 @@ class AccountBalanceProjection {
 Events are persisted to an event store and can be replayed to rebuild state:
 
 ```typescript
-const account = await eventStore.load(BankAccount, accountId);
+const eventStore = new InMemoryEventStore();
+const repository = new AggregateRepository(BankAccount, eventStore);
+
+const account = (await repository.load(accountId)) ?? new BankAccount(accountId);
 account.deposit(100);
-await eventStore.save(account);
+await repository.save(account);
 ```
 
 ## License

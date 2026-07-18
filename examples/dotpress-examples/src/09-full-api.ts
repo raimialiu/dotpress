@@ -362,8 +362,8 @@ async function main() {
   const app = await builder.build();
 
   // Force mediator initialization, then attach validation behavior
-  const mediator = app.services.getService<IMediator>(MediatRToken);
-  const handlerRegistry = app.services.getService<any>('HandlerRegistry');
+  const mediator = app.services.getRequiredService<IMediator>(MediatRToken);
+  const handlerRegistry = app.services.getRequiredService<any>('HandlerRegistry');
   handlerRegistry.registerPipelineBehaviorInstance(
     new ValidationBehavior(validatorRegistry),
   );

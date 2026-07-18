@@ -11,26 +11,27 @@ npm install @dotpress/core @dotpress/adapter-fastify fastify
 ## Usage
 
 ```typescript
-import { WebAppBuilder } from '@dotpress/core';
-import { FastifyAdapter } from '@dotpress/adapter-fastify';
+import { DotpressApplication } from '@dotpress/core';
+import { fastifyAdapter } from '@dotpress/adapter-fastify';
 
-const builder = new WebAppBuilder({
-  adapter: new FastifyAdapter(),
+const adapter = fastifyAdapter();
+const builder = DotpressApplication.createBuilder();
+builder.useHttpAdapter(adapter);
+
+const app = await builder.build();
+app.mapGet('/hello', async (context) => {
+  context.response.json({ message: 'Hello!' });
 });
-
-const app = builder.build();
-app.mapGet('/hello', () => ({ message: 'Hello!' }));
-app.run(3000);
+await app.run(3000);
 ```
 
 ### Access the Underlying Fastify Instance
 
 ```typescript
-const adapter = new FastifyAdapter();
-const fastify = adapter.getUnderlyingApp();
+const fastify = adapter.getUnderlyingServer();
 
 // Use Fastify plugins directly
-fastify.register(fastifyCors);
+await fastify.register(fastifyCors);
 ```
 
 ## Peer Dependencies

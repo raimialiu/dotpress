@@ -99,6 +99,26 @@ handlerRegistry.registerPipelineBehaviorInstance(new ValidationBehavior(registry
 ### Sending Requests
 
 ```typescript
+import {
+  mediatr,
+  MediatRToken,
+  type IMediator,
+} from '@dotpress/mediatr';
+
+builder.use(mediatr({
+  handlers: [
+    { requestType: CreateUserCommand, handlerType: CreateUserHandler },
+    { requestType: GetUsersQuery, handlerType: GetUsersHandler },
+  ],
+  notificationHandlers: [
+    { notificationType: UserCreatedEvent, handlerType: SendWelcomeEmail },
+    { notificationType: UserCreatedEvent, handlerType: UpdateAnalytics },
+  ],
+}));
+
+const app = await builder.build();
+const mediator = app.services.getRequiredService<IMediator>(MediatRToken);
+
 const result = await mediator.send(new CreateUserCommand('Alice', 'alice@example.com'));
 await mediator.publish(new UserCreatedEvent(result.id));
 ```

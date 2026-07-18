@@ -11,16 +11,17 @@ npm install @dotpress/core @dotpress/adapter-node
 ## Usage
 
 ```typescript
-import { WebAppBuilder } from '@dotpress/core';
-import { NodeAdapter } from '@dotpress/adapter-node';
+import { DotpressApplication } from '@dotpress/core';
+import { nodeAdapter } from '@dotpress/adapter-node';
 
-const builder = new WebAppBuilder({
-  adapter: new NodeAdapter(),
+const builder = DotpressApplication.createBuilder();
+builder.useHttpAdapter(nodeAdapter());
+
+const app = await builder.build();
+app.mapGet('/hello', async (context) => {
+  context.response.json({ message: 'Hello!' });
 });
-
-const app = builder.build();
-app.mapGet('/hello', () => ({ message: 'Hello!' }));
-app.run(3000);
+await app.run(3000);
 ```
 
 Ideal for lightweight services, serverless functions, or environments where minimizing dependencies is important.
